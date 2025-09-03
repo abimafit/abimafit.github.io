@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LABORATORIO #2 - Actividades en Proyectos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de colores */
+        :root {
+            --primary-dark: #0a192f;     /* Azul oscuro tecnológico */
+            --primary-medium: #112240;   /* Azul medio */
+            --primary-light: #233554;    /* Azul claro */
+            --accent-blue: #64ffda;      /* Cian brillante */
+            --accent-purple: #7b4dff;    /* Púrpura eléctrico */
+            --text-primary: #ccd6f6;     /* Texto principal claro */
+            --text-secondary: #8892b0;   /* Texto secundario */
+            --card-bg: #172a45;          /* Fondo de tarjetas */
+            --header-bg: #020c1b;        /* Fondo del encabezado */
+        }
+
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 50%, var(--primary-dark) 100%);
+            background-attachment: fixed;
+            padding: 0;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        /* Encabezado con efecto futurista */
+        header {
+            background: linear-gradient(135deg, var(--header-bg) 0%, var(--primary-medium) 100%);
+            color: var(--text-primary);
+            padding: 2.5rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(123, 77, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(100, 255, 218, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        #titulo {
+            font-size: 2.4rem;
+            margin-bottom: 0.5rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 1rem;
+            text-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Artículos con estilo tecnológico */
+        .post {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .post::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+        }
+
+        .post:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .post h2 {
+            color: var(--accent-blue);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(100, 255, 218, 0.3);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .post h2 i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        .post h3 {
+            color: var(--accent-purple);
+            margin: 1.8rem 0 1.2rem 0;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .post h3 i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+
+        .post h4 {
+            color: var(--text-primary);
+            margin: 1.2rem 0;
+            font-size: 1.1rem;
+        }
+
+        .post p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .post ul {
+            margin-left: 1.8rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .post li {
+            margin-bottom: 0.8rem;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .post li::before {
+            content: '▹';
+            color: var(--accent-blue);
+            position: absolute;
+            left: -1.2rem;
+        }
+
+        .post img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 1.8rem auto;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .post img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Navegación lateral */
+        .sidebar {
+            position: sticky;
+            top: 2rem;
+            background: linear-gradient(135deg, var(--primary-medium) 0%, var(--card-bg) 100%);
+            border-radius: 10px;
+            padding: 1.8rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        .sidebar h3 {
+            color: var(--accent-blue);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(100, 255, 218, 0.3);
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .sidebar h3 i {
+            margin-right: 10px;
+        }
+
+        .sidebar ul {
+            list-style-type: none;
+            margin-left: 0;
+        }
+
+        .sidebar li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar li:hover {
+            transform: translateX(5px);
+        }
+
+        .sidebar a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: block;
+            padding: 0.5rem 0;
+            border-left: 2px solid transparent;
+            padding-left: 10px;
+        }
+
+        .sidebar a:hover {
+            color: var(--accent-blue);
+            border-left: 2px solid var(--accent-blue);
+        }
+
+        /* Layout principal */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 2.5rem;
+        }
+
+        /* Pie de página */
+        footer {
+            background: linear-gradient(135deg, var(--header-bg) 0%, var(--primary-medium) 100%);
+            color: var(--text-primary);
+            text-align: center;
+            padding: 2.5rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        footer a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            margin: 0 0.8rem;
+            transition: color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        footer a:hover {
+            color: var(--accent-purple);
+            text-decoration: none;
+        }
+
+        footer a i {
+            margin-right: 8px;
+        }
+
+        footer p {
+            margin-top: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+            
+            #titulo {
+                font-size: 2rem;
+            }
+        }
+
+        /* Botón de ir al inicio */
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+            color: var(--primary-dark);
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            z-index: 1000;
+            font-size: 1.2rem;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Efectos de partículas para fondo tecnológico */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(100, 255, 218, 0.3);
+            border-radius: 50%;
+            opacity: 0;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Efecto de partículas para fondo tecnológico -->
+    <div class="particles" id="particles"></div>
+
+    <header>
+        <h1 id="titulo">Actividades que debe realizar el personal dentro de los proyectos</h1>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <aside class="sidebar">
+                 <h3><i class="fas fa-list-ul"></i> Actividades</h3>
+                <ul>
+                    <li><a href="#obtencion"><i class="fas fa-clipboard-list"></i> Obtención de requerimientos</a></li>
+                    <li><a href="#analisis"><i class="fas fa-search"></i> Análisis de los requerimientos</a></li>
+                    <li><a href="#diseno"><i class="fas fa-pencil-ruler"></i> Diseño del software</a></li>
+                    <li><a href="#desarrollo"><i class="fas fa-code"></i> Desarrollo del software</a></li>
+                    <li><a href="#pruebas"><i class="fas fa-vial"></i> Pruebas y aseguramiento</a></li>
+                    <li><a href="#despliegue"><i class="fas fa-rocket"></i> Despliegue o puesta en marcha</a></li>
+                    <li><a href="#mantenimiento"><i class="fas fa-tools"></i> Mantenimiento de software</a></li>
+                </ul>
+            </aside>
+
+            <section>
+                <article id="obtencion" class="post">
+                    <h2><i class="fas fa-clipboard-list"></i> Obtención de requerimientos</h2>
+                    <p>La obtención de requerimientos es el proceso de identificar, documentar y analizar las necesidades de los usuarios y las partes interesadas para construir un sistema o producto. Se realiza mediante técnicas como entrevistas, encuestas, mesas de trabajo y análisis de documentos para descubrir los problemas a resolver y las funcionalidades deseadas, sentando las bases para las fases de diseño y desarrollo del proyecto. </p>
+                    <h3><i class="fas fa-question-circle"></i> ¿Por qué es importante?</h3>
+                    <ul>
+                        <li>Base del proyecto: Una recopilación exitosa de requisitos establece las bases sólidas para el éxito del sistema, asegurando que se construya lo que realmente se necesita. </li>
+                        <li>Reducción de riesgos: Permite identificar y mitigar conflictos entre los requisitos de los distintos interesados, evitando problemas más adelante. </li>
+                        <li>Alineación: Garantiza que los objetivos del proyecto se alineen con las necesidades reales de los usuarios y el negocio. </li>
+                    </ul>
+                    <h3><i class="fas fa-tasks"></i> ¿Cómo se obtiene?</h3>
+                    <ul>
+                        <li>Entrevistas: Conversaciones directas con las partes interesadas para entender sus perspectivas. </li>
+                        <li>Encuestas y cuestionarios: Herramientas para recopilar información de un gran número de personas de manera estandarizada. </li>
+                        <li>Mesas de trabajo/Talleres: Reuniones colaborativas para discutir y definir requisitos conjuntamente. </li>
+                        <li>Análisis de documentos: Revisión de documentación existente (manuales, procesos, etc.) para extraer requisitos relevantes. </li>
+                        <li>Observación: Observar a los usuarios en su entorno de trabajo para entender sus tareas y necesidades. </li>
+                        <li>Casos de uso: Descripción de cómo los usuarios interactuarán con el sistema para cumplir un objetivo específico. </li>
+                        <li>Prototipos: Creación de versiones tempranas del sistema para que los usuarios puedan probarlo y dar retroalimentación. </li>
+                    </ul>
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtIe6IrGFAvwWOjCr0PCqlzgL-uExGqHgPNry6Zd-8YgWwXkDWas4FfUn9MRYLNeCgnNDRkzE-UPm60jWdOM04z9kp6u7HsPs9DSsDBQYCGnMUqxABtppsJf-07SJ7fktALOdmLy0_ZscZ/s1600/7+T%25C3%25A9cnicas+de+levantamiento+de+requerimientos+-+Tormenta+de+ideas.jpg" width="400" alt="Técnicas de levantamiento de requerimientos" />
+                </article>
+
+                <article id="analisis" class="post">
+                    <h2><i class="fas fa-search"></i> Análisis de los requerimientos</h2>
+                    <p>El análisis de requerimientos es una fase fundamental en cualquier proyecto, especialmente en desarrollo de software, donde se identifican, analizan, validan y documentan las necesidades y condiciones que un producto o sistema debe cumplir. Su objetivo es asegurar que el resultado final satisfaga las expectativas de los "stakeholders" (partes interesadas) y los usuarios, logrando la viabilidad y consistencia de las necesidades del cliente en el proceso de diseño y desarrollo. </p>
+                    <h3><i class="fas fa-question-circle"></i> ¿Qué implica el análisis de requerimientos?</h3>
+                    <ul>
+                        <li>Identificar y recolectar necesidades: Se utilizan diversas técnicas como entrevistas, talleres, encuestas y análisis de documentos para descubrir las verdaderas necesidades del cliente o de la organización. </li>
+                        <li>Analizar los requerimientos: Una vez recolectados, los requisitos se analizan para detectar inconsistencias, ambigüedades, conflictos e incompatibilidades, lo que ayuda a eliminar redundancias y asegurar que sean claros, completos y factibles. </li>
+                        <li>Clasificar requerimientos: Los requisitos se agrupan en funcionales (lo que el sistema debe hacer) y no funcionales (atributos de calidad como rendimiento, seguridad o usabilidad). </li>
+                        <li>Validar y acordar: Se presentan las necesidades identificadas a los usuarios y expertos para su aprobación, estableciendo un acuerdo claro sobre el alcance del proyecto y el producto final. </li>
+                        <li>Documentar y modelar: Se crea un Documento de Definición de Requisitos (DDR) que describe de forma detallada las funcionalidades del producto, y se elaboran modelos lógicos (como diagramas) para facilitar la comprensión y el diseño. </li>
+                    </ul>
+                    <h3><i class="fas fa-question-circle"></i> ¿Por qué es importante?</h3>
+                    <ul>
+                        <li>Alineación de objetivos: Asegura que todos los involucrados en el proyecto tengan una comprensión compartida de los objetivos y necesidades del producto. </li>
+                        <li>Prevención de errores costosos: Un análisis exhaustivo en esta etapa temprana reduce la probabilidad de errores y retrabajos en fases posteriores, ahorrando tiempo y recursos. </li>
+                        <li>Base para el desarrollo: Proporciona las bases necesarias para que los diseñadores e implementadores trabajen con un entendimiento claro de lo que se debe construir. </li>
+                        <li>Mejora la comunicación: Fomenta la comunicación abierta y colaborativa entre desarrolladores y stakeholders, crucial para el éxito del proyecto. </li>
+                    </ul>
+                    <img src="https://www.kopen.es/wp-content/uploads/2022/03/104_17_03_ANALISIS-DE-REQUISITOS.jpg" width="400" alt="Análisis de requisitos" />
+                </article>
+
+                <article id="diseno" class="post">
+                    <h2>Diseño del software</h2>
+                    <p>El diseño de software es el proceso de planificar y conceptualizar cómo funcionará un sistema o aplicación antes de su implementación, creando la estructura, arquitectura y detalles necesarios para su desarrollo. Es el "plano" del software que traduce las ideas y los requisitos del usuario en una solución factible, abarcando la arquitectura del sistema, el diseño de datos, la interfaz de usuario y la interacción entre componentes. Un buen diseño es crucial para la calidad, mantenibilidad, eficiencia y escalabilidad del software. </p>
+                    <h3>¿Qué implica el diseño de software?</h3>
+                    <ul>
+                        <li>Conceptualización: Entender el problema y crear una visión clara del producto final.</li>
+                        <li>Arquitectura del software: Definir la estructura general del sistema y cómo sus diferentes partes se organizarán e interactuarán.</li>
+                        <li>Diseño de datos: Planificar cómo se almacenarán y gestionarán los datos.</li>
+                        <li>Diseño de la interfaz de usuario (UI): Diseñar los aspectos visuales y la forma en que los usuarios interactuarán con la aplicación.</li>
+                        <li>Diseño detallado: Refinar la arquitectura y la estructura de datos en representaciones detalladas y algoritmos.</li>
+                    </ul>
+                    <h3>¿Por qué es importante?</h3>
+                    <ul>
+                        <li>Manejo de la complejidad:
+                        Ayuda a los programadores a manejar la complejidad de los programas informáticos. </li>
+                        <li>Mejora de la calidad:
+                        Reduce la probabilidad de errores y aumenta la eficiencia y mantenibilidad del software.</li>
+                        <li>Reducción de costos:
+                        Un diseño detallado facilita la toma de decisiones y puede reducir los costos de desarrollo a largo plazo. </li>
+                        <li>Facilita la comunicación:
+                        Sirve como un plan claro, tanto para el equipo de desarrollo como para el cliente, asegurando que todos comprendan la solución propuesta. </li>
+                        <li>Garantiza la usabilidad:
+                        Un buen diseño asegura que la aplicación cumpla con los requisitos del usuario y ofrezca una buena experiencia. </li>
+                    </ul>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxFDVQNnBXRQSQG7X9tjcLQmDcbxbkvnDQNA&s" width="400" alt="Diseño de software" />
+                </article>
+
+                <article id="desarrollo" class="post">
+                    <h2>Desarrollo del software</h2>
+                    <p>El desarrollo de software es el proceso integral de crear, diseñar, implementar y mantener programas informáticos y aplicaciones, abarcando desde la concepción de una idea hasta su puesta en marcha y posterior evolución. Implica la escritura de código en lenguajes de programación, la prueba exhaustiva para corregir errores, la documentación para usuarios y un mantenimiento continuo para adaptar el software a nuevas necesidades o mejorar sus funcionalidades. </p>
+                    <h3>¿Qué incluye el desarrollo de software?</h3>
+                    <h4>Este proceso abarca varias fases y actividades clave:</h4>
+                    <ul>
+                        <li>Planificación: Se definen objetivos, alcance, recursos y se establecen los plazos del proyecto. </li>
+                        <li>Análisis de requerimientos: Se identifican las necesidades específicas del cliente o usuario. </li>
+                        <li>Diseño: Se crea la arquitectura y el diseño detallado del software. </li>
+                        <li>Implementación (codificación): Se escribe el código en lenguajes de programación. </li>
+                        <li>Pruebas: Se verifica que el software funcione correctamente y cumpla con los requerimientos. </li>
+                        <li>Implementación/Despliegue: Se pone en funcionamiento el software. </li>
+                        <li>Mantenimiento: Se corrigen errores, se adaptan a nuevas necesidades y se añaden nuevas funcionalidades a lo largo del tiempo. </li>
+                    </ul>
+                    <h3>¿Por qué es importante?</h3>
+                    <h4>El desarrollo de software es crucial porque:</h4>
+                    <ul>
+                        <li>Permite que las computadoras y otros dispositivos electrónicos realicen tareas específicas. </li>
+                        <li>Mejora la eficiencia de empresas y organizaciones al automatizar y gestionar procesos. </li>
+                        <li>Crea soluciones para diversas áreas, desde software empresarial hasta aplicaciones móviles y de seguridad. </li>
+                    </ul>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-DnGFQyhJLDdcrRjS9AUJHhwjk1gX5sKOyQ&s" width="400" alt="Desarrollo de software" />
+                </article>
+
+                <article id="pruebas" class="post">
+                    <h2>Pruebas y aseguramiento de la calidad del software</h2>
+                    <p>ELas pruebas y el aseguramiento de la calidad del software (QA) son procesos para garantizar que un software cumpla con los requisitos, sea confiable, eficiente, seguro y fácil de usar, detectando y corrigiendo problemas antes de que lleguen al usuario. El aseguramiento de la calidad (QA) es un proceso continuo que previene defectos, mientras que las pruebas de software son las actividades específicas para identificar y verificar la solución de esos defectos.</p>
+                    <h3>Aseguramiento de la calidad (QA)</h3>
+                    <ul>
+                        <li>Enfoque preventivo:
+                        Se enfoca en todo el ciclo de desarrollo de software para prevenir la aparición de problemas y deficiencias. </li>
+                        <li>Proceso continuo:
+                        Implica establecer estándares, seguir las mejores prácticas y planificar la calidad del producto desde el inicio hasta su entrega final. </li>
+                        <li>Objetivo:
+                        Asegurar que los procesos y procedimientos de desarrollo sean adecuados para generar un producto final de alta calidad. </li>
+                    </ul>
+                    <h3>Pruebas de software</h3>
+                    <ul>
+                        <li>Enfoque correctivo:
+                        Se centra en probar el producto para localizar, diagnosticar y verificar la solución de errores y fallos (bugs). </li>
+                        <li>Evaluación del producto:
+                        Verifica que el software cumpla con los requisitos funcionales y no funcionales, como rendimiento, seguridad y usabilidad. </li>
+                        <li>Variedad de tipos:
+                        Incluye pruebas funcionales (si el software hace lo que debe), de rendimiento (velocidad y carga), de seguridad (vulnerabilidades), de usabilidad (facilidad de uso), entre otras. </li>
+                    </ul>
+                    <h3>Diferencia clave</h3>
+                    <ul>
+                        <li>QA es el "qué": Define la metodología para crear un producto de calidad. </li>
+                        <li>Pruebas es el "cómo": Es la actividad para verificar el cumplimiento de esa calidad.</li>
+                    </ul>
+                    <h3>Beneficios</h3>
+                    <ul>
+                        <li>Productos más fiables: El software funciona como se espera y es estable. </li>
+                        <li>Mejor experiencia de usuario: El software es agradable, eficiente y fácil de usar. </li>
+                        <li>Reducción de costos: Corregir errores al inicio del desarrollo es mucho menos costoso que hacerlo una vez que el software está en producción. </li>
+                        <li>Satisfacción del cliente: El producto final cumple con las expectativas y necesidades del usuario. </li>
+                    </ul>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThX8z6sh7iU-PfeODZ-JQXjR0JkX9-O8XcRg&s" width="400" alt="Pruebas y aseguramiento de calidad" />
+                </article>
+
+                <article id="despliegue" class="post">
+                    <h2>Despliegue o puesta en marcha</h2>
+                    <p>El despliegue o puesta en marcha de software es el proceso de preparar, instalar y poner a disposición de los usuarios finales una aplicación o sistema de software, llevándolo desde el entorno de desarrollo a la producción para su uso. Implica la automatización de la configuración y el lanzamiento del software, así como la garantía de su funcionamiento correcto y continuo en el entorno de destino. </p>
+                    <h3>¿En qué consiste el proceso?</h3>
+                    <h4>El despliegue abarca varias fases clave:</h4>
+                    <ul>
+                        <li>Preparación:
+                        Se configuran los servidores y dispositivos necesarios, se empaquetan los recursos de desarrollo y se definen las dependencias entre los componentes del software. </li>
+                        <li>Configuración:
+                        Se ajustan las herramientas, plataformas y dependencias del software para que funcionen correctamente en el entorno de producción. </li>
+                        <li>Lanzamiento:
+                        Se libera o instala la aplicación de software, haciendo que esté disponible para los usuarios finales. </li>
+                        <li>Pruebas y validación:
+                        Se verifica que la aplicación funcione según lo esperado, con la menor cantidad de interrupciones posible. </li>
+                        <li>Monitoreo y mantenimiento:
+                        Se supervisa continuamente el rendimiento y la seguridad de la aplicación una vez desplegada para asegurar su funcionamiento correcto y realizar ajustes. </li>
+                    </ul>
+                    <h3>Importancia del despliegue efectivo</h3>
+                    <h4>Un proceso de despliegue bien ejecutado es fundamental para:</h4>
+                    <ul>
+                        <li>Asegurar la continuidad del servicio:
+                        Garantiza que las aplicaciones funcionen de manera estable y sin interrupciones. </li>
+                        <li>Mejorar la experiencia del usuario:
+                        Permite que los usuarios accedan al software de forma rápida y sencilla. </li>
+                        <li>Entregar valor rápidamente:
+                        Los despliegues eficientes permiten a los equipos de desarrollo lanzar nuevas versiones y mejoras de forma rápida. </li>
+                        <li>Mantener la coherencia:
+                        Asegura que el software se instale y configure de manera uniforme en todos los dispositivos y servidores. </li>
+                    </ul>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4Dxbsqn0epTUEXinzXJeDxOEBCwxJuKsrkA&s" width="400" alt="Despliegue de software" />
+                </article>
+
+                <article id="mantenimiento" class="post">
+                    <h2>Mantenimiento de software</h2>
+                    <p>El mantenimiento de software es un proceso continuo que consiste en modificar, actualizar y mejorar el software después de su lanzamiento inicial para corregir errores, adaptarse a entornos cambiantes, optimizar el rendimiento y añadir nuevas funcionalidades, asegurando así que siga siendo funcional, seguro, eficiente y relevante para el negocio y sus usuarios a lo largo del tiempo. </p>
+                    <h3>Importancia del mantenimiento de software</h3>
+                    <ul>
+                        <li>Extiende la vida útil del software:
+                        Mantiene el software relevante y funcional frente a la evolución de la tecnología y las necesidades del negocio. </li>
+                        <li>Asegura la seguridad:
+                        Ayuda a proteger el software de vulnerabilidades y amenazas, y a cumplir con las regulaciones de seguridad. </li>
+                        <li>Mejora la eficiencia y el rendimiento:
+                        Optimiza la velocidad y el uso de recursos del software, lo que se traduce en una mejor experiencia para el usuario. </li>
+                        <li>Incrementa la satisfacción del usuario:
+                        Asegura que el software satisfaga las necesidades cambiantes de los usuarios y les proporcione las funcionalidades que esperan. </li>
+                    </ul>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuuT2ziL4WBWjcqSVYhJ3_t_HOkUjHp419QQ&s" width="400" alt="Mantenimiento de software" />
+                    
+                    <h3>Mantenimiento correctivo</h3>
+                    <p>El mantenimiento correctivo de software es el proceso de identificar, diagnosticar y corregir errores, fallas o problemas que ya se han manifestado en una aplicación después de su implementación. Su objetivo principal es restaurar la funcionalidad normal del software, minimizar el impacto en los usuarios y garantizar la continuidad de las operaciones mediante la rápida reparación de problemas como errores de código, vulnerabilidades de seguridad y conflictos de sistema. </p>
+                    <h4>¿Qué implica?</h4>
+                    <ul>
+                        <li>Detección: Identificar fallos en el software. </li>
+                        <li>Diagnóstico: Investigar la causa raíz del problema o error. </li>
+                        <li>Corrección: Aplicar los ajustes necesarios, ya sea a través de parches, actualizaciones o reparaciones del código. </li>
+                        <li>Restauración: Devolver el software a un estado de funcionamiento óptimo y seguro. </li>
+                    </ul>
+                    <h4>Ejemplos de mantenimiento correctivo:</h4>
+                    <ul>
+                        <li>Aplicar un parche para solucionar una vulnerabilidad de seguridad recién descubierta. </li>
+                        <li>Corregir un error de lógica que provoca un resultado incorrecto en un cálculo. </li>
+                        <li>Resolver un conflictos de sistema que hace que la aplicación se bloquee. </li>
+                        <li>Restaurar datos corruptos después de un fallo inesperado.</li>
+                    </ul>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZ7EPKz2fFi8Ti65bshw8jtMSTWvGnpIt4QQ&s" width="400" alt="Mantenimiento correctivo" />
+                    
+                    <h3>Mantenimiento Preventivo</h3>
+                    <p>El mantenimiento preventivo de software son las acciones proactivas realizadas para anticipar y prevenir fallas en el software, garantizando su estabilidad, seguridad y rendimiento a largo plazo. Este tipo de mantenimiento incluye la actualización regular de programas, la limpieza de archivos innecesarios, la optimización de configuraciones y la protección contra amenazas. El objetivo principal es evitar problemas antes de que ocurran, a diferencia del mantenimiento correctivo que se enfoca en resolver fallas una vez que ya han sucedido. </p>
+                    <h4>¿Por qué es importante el mantenimiento preventivo?</h4>
+                    <ul>
+                        <li>Prolonga la vida útil:
+                        Permite que el software funcione correctamente durante un mayor tiempo. </li>
+                        <li>Mejora la seguridad:
+                        Las actualizaciones suelen corregir vulnerabilidades, protegiendo el sistema de ataques. </li>
+                        <li>Aumenta la eficiencia:
+                        Un sistema optimizado y libre de errores funciona de manera más rápida y estable.</li>
+                        <li>Reduce costos:
+                        Evitar fallas es menos costoso que solucionar problemas graves una vez que han surgido. </li>
+                    </ul>
+                    <h4>Ejemplos de mantenimiento preventivo de software:</h4>
+                    <ul>
+                        <li>Realizar copias de seguridad periódicas para recuperar datos en caso de pérdida. </li>
+                        <li>Monitorear el rendimiento del sistema para identificar posibles cuellos de botella o problemas emergentes. </li>
+                        <li>Implementar políticas de seguridad para evitar accesos no autorizados y proteger la información. </li>
+                    </ul>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB5Sjii6xYo3lzWZ9eho0IXpluqLl6OHLDKA&s" width="400" alt="Mantenimiento preventivo" />
+                    
+                    <h3>Mantenimiento Adaptativo</h3>
+                    <p>El mantenimiento adaptativo de software modifica un sistema para que funcione correctamente en un entorno cambiante, ya sea por nuevas versiones de hardware, sistemas operativos, o cambios legales y regulatorios. A diferencia de otros tipos de mantenimiento, este tipo se centra en adaptar el software a condiciones externas para garantizar su compatibilidad, seguridad y continuidad operativa, sin modificar su propósito principal. </p>
+                    <h4>¿Cuándo se realiza?</h4>
+                    <ul>
+                        <li>Cambia el entorno operativo:
+                        Se necesitan ajustes debido a actualizaciones de sistemas operativos, nuevas versiones de librerías, o la implementación de nuevo hardware. </li>
+                        <li>Evolucionan las tecnologías:
+                        Se debe adaptar el software para interactuar con nuevos servicios, APIs o frameworks de terceros. </li>
+                        <li>Surgen nuevas normativas:
+                        Se adaptan los sistemas para cumplir con nuevas leyes, políticas o requisitos de seguridad. </li>
+                        <li>Se implementan cambios en el negocio:
+                        Las nuevas reglas o patrones de trabajo pueden requerir modificaciones en el software. </li>
+                    </ul>
+                    <h4>Ejemplos de mantenimiento adaptativo</h4>
+                    <ul>
+                        <li>Modificar un programa para que sea compatible con una nueva versión del sistema operativo. </li>
+                        <li>Actualizar librerías o frameworks utilizados por el software. </li>
+                        <li>Asegurar que un sistema de software cumpla con nuevas políticas de privacidad de datos. </li>
+                        <li>Adaptar una aplicación para interactuar con una nueva API de un servicio de terceros. </li>
+                    </ul>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReNUaxxI4NYxKsE5c-PT4l2k9yPUW2qkd4tA&s" width="400" alt="Mantenimiento adaptativo" />
+                </article>
+            </section>
+        </div>
+    </div>
+
+    <a href="#titulo" class="back-to-top">↑</a>
+
+    <footer>
+        <a href="#titulo">Ir al inicio</a>
+        <a href="mailto:abimaeldelgado41@gmail.com">Contáctame aquí</a>
+        <p>Blog de Abimael &copy; 2025</p>
+    </footer>
+</body>
+</html>
